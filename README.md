@@ -53,7 +53,7 @@ Console output for each test image: [crab](frequency-image-denoising/images/crab
 
 1. Requires MATLAB with the **Image Processing Toolbox**.
 2. Copy any photo into `frequency-image-denoising/` as `input.jpg`, or change `inputImage` at the top of the script. If no file is found, the script uses MATLAB's built-in `cameraman.tif`.
-3. Run `frequency_image_denoising` from inside that folder.
+3. Run `frequency_image_denoising`. Paths are resolved relative to the script's own folder, so you can run it from any current folder.
 
 ---
 
@@ -93,7 +93,7 @@ Screenshots: [dataset structure](eeg-alpha-theta-analysis/images/normal-dataset-
 
 1. Place the course datasets `normal.mat` and `AD.mat` in `eeg-alpha-theta-analysis/`. They are **not included** in this repository because of their size, and they are ignored by `.gitignore`.
 2. To choose a subject, edit `i = 11;` and `data = AD(i).epoch;` (or `normal(i).epoch`) in section 2.
-3. Run `eeg_alpha_theta_analysis` from inside that folder.
+3. Run `eeg_alpha_theta_analysis`. The datasets are loaded from the script's own folder, so you can run it from any current folder.
 
 ---
 

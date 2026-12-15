@@ -4,12 +4,17 @@
 % same folder as this script. Each file holds a struct array whose
 % .epoch field is [channels x trials x samples]; fs = 250 Hz.
 
-if ~isfile('normal.mat') || ~isfile('AD.mat')
-    error('Place normal.mat and AD.mat in this folder before running.');
+scriptDir = fileparts(mfilename('fullpath'));   % folder of this script
+if isempty(scriptDir), scriptDir = pwd; end      % e.g. when run as a selection
+normalFile = fullfile(scriptDir, 'normal.mat');
+adFile     = fullfile(scriptDir, 'AD.mat');
+
+if ~isfile(normalFile) || ~isfile(adFile)
+    error('Place normal.mat and AD.mat in %s before running.', scriptDir);
 end
 
 %% 1) Threshold from healthy (normal) subjects
-load('normal.mat');
+load(normalFile);                % provides struct array 'normal'
 
 fs = 250;                      % sampling rate (Hz)
 n = length(normal);            % number of subjects
@@ -56,8 +61,7 @@ threshold = mean_alpha / mean_theta;
 fprintf('threshold= %f \n', threshold);
 
 %% 2) Alpha/theta ratio for a single subject
-load('AD.mat');
-load('normal.mat');
+load(adFile);                    % provides struct array 'AD' ('normal' is already loaded)
 fs = 250;                      % sampling rate (Hz)
 
 i = 11;                        % subject index

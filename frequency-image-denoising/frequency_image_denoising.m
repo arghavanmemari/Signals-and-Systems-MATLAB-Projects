@@ -9,7 +9,9 @@ clc; clear;
 %% Input image
 % Put your own photo next to this script and set its name here.
 % If the file is not found, MATLAB's built-in 'cameraman.tif' is used.
-inputImage = 'input.jpg';
+scriptDir = fileparts(mfilename('fullpath'));   % folder of this script
+if isempty(scriptDir), scriptDir = pwd; end      % e.g. when run as a selection
+inputImage = fullfile(scriptDir, 'input.jpg');
 if isfile(inputImage)
     img = imread(inputImage);
 else
