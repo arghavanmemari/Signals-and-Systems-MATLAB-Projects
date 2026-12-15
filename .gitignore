@@ -1,0 +1,31 @@
+# Large datasets (normal.mat, AD.mat, MCI.mat, ...)
+*.mat
+
+# MATLAB / Simulink generated & backup files
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.mex*
+*.mlappinstall
+*.mltbx
+codegen/
+*_ert_rtw/
+*_grt_rtw/
+*_rtw/
+sccprj/
+
+# Local test images (the denoising script reads input.jpg if present)
+frequency-image-denoising/input.*
+
+# Office temp files
+~$*
+
+# Editors & OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
